@@ -18,7 +18,7 @@
 #endif
 
 [Setup]
-AppId={{E81247BA-698B-569E-A6DE-E1E1C366EEFB}
+AppId={{C30F65F6-2B0B-51C4-BE3B-462630D2B6A2}
 AppName=gate
 AppVersion={#AppVersion}
 AppVerName=gate {#AppVersion}
