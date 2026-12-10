@@ -192,7 +192,12 @@ jobs:
             echo "Built from ${GITHUB_SHA::7}."
           } >> notes.md
           if gh release view desktop --repo "$REPO" > /dev/null 2>&1; then
-            gh release upload desktop $FILES SHA256SUMS.txt --clobber --repo "$REPO"
+            # GitHub can answer a release call with a server error ("HTTP 502"): try again before failing.
+            for attempt in 1 2 3 4; do
+              if gh release upload desktop $FILES SHA256SUMS.txt --clobber --repo "$REPO"; then break; fi
+              if [ "$attempt" = 4 ]; then exit 1; fi
+              sleep 15
+            done
             gh release edit desktop --notes-file notes.md --repo "$REPO"
           else
             gh release create desktop $FILES SHA256SUMS.txt --title "gate for Windows and Mac" \
